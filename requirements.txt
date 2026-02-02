@@ -1,0 +1,19 @@
+# Web
+flask>=3.0.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+
+# Data & ML
+pandas>=2.0.0
+scikit-learn>=1.3.0
+dill>=0.3.7
+
+# Vector DB & AI
+pinecone>=3.0.0
+transformers>=4.30.0
+sentence-transformers>=2.2.0
+langchain-google-genai>=2.0.0
+langchain-core>=0.2.0
+
+# Optional: torch thường được sentence-transformers cài kèm
+# torch>=2.0.0
