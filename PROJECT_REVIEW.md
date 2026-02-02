@@ -181,3 +181,16 @@ Moviesproject-main/
   - URL và cấu hình phía frontend.  
 
 Áp dụng lần lượt các mục "Mức cao" rồi "Mức trung bình" sẽ giúp dự án gọn và dễ bảo trì, dễ cho người khác clone và chạy đúng cách.
+
+---
+
+## 6. Đã thực hiện (cập nhật)
+
+Các chỉnh sửa sau đã được áp dụng:
+
+- **Backend:** `ap3.py` → `app.py`; thêm `logging`, endpoint `/health`, CORS từ biến `CORS_ORIGINS`, đọc `PORT`/`FLASK_DEBUG` từ env.
+- **Frontend:** API dùng `window.location.origin` (relative); tách CSS → `web/static/css/style.css`, JS → `web/static/js/app.js`.
+- **README:** Sửa lệnh chạy thành `python web/app.py`, thêm cấu trúc dự án, mục chạy test.
+- **Workspace:** Chỉ giữ folder `..` (bỏ path cá nhân).
+- **Notebook:** `Sematic_Search.ipynb` → `Semantic_Search.ipynb` (đã có sẵn).
+- **Thêm:** `requirements.txt`, `.env.example`, `LICENSE` (MIT), `tests/test_app.py`, thư mục `docs/` và chuyển `1908.10084v1.pdf` vào `docs/`.

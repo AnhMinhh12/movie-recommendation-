@@ -15,5 +15,8 @@ sentence-transformers>=2.2.0
 langchain-google-genai>=2.0.0
 langchain-core>=0.2.0
 
-# Optional: torch thường được sentence-transformers cài kèm
+# Optional: torch (sentence-transformers may install it)
 # torch>=2.0.0
+
+# Dev / tests
+pytest>=7.0.0
