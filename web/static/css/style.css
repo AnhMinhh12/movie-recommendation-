@@ -1,0 +1,143 @@
+/* Movie AI Chatbot - Neon UI */
+:root {
+  --color-primary: #00ffc8;
+  --color-secondary: #ff007f;
+  --color-dark-bg: #030a10;
+  --color-surface: #0a1320;
+  --color-border: #1a2a40;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--color-dark-bg);
+  background-image: radial-gradient(
+    circle at center,
+    #1b002c 0%,
+    var(--color-dark-bg) 100%
+  );
+}
+
+.neon-border {
+  border: 2px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0, 255, 200, 0.4),
+    0 0 20px rgba(255, 0, 127, 0.3), inset 0 0 15px rgba(0, 255, 200, 0.1);
+}
+
+.chat-container {
+  height: 65vh;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+  scroll-behavior: smooth;
+}
+
+.message {
+  max-width: 85%;
+  padding: 12px 18px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user-message {
+  background-color: #0d47a1;
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 2px 8px rgba(13, 71, 161, 0.5);
+}
+
+.ai-message {
+  background-color: #212c3d;
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+  box-shadow: 0 2px 8px rgba(33, 44, 61, 0.5);
+}
+
+.message h1, .message h2, .message h3, .message h4 {
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  text-shadow: 0 0 5px rgba(0, 255, 200, 0.3);
+}
+
+.message h1 { font-size: 1.5em; }
+.message h2 { font-size: 1.3em; }
+.message h3 { font-size: 1.15em; }
+.message h4 { font-size: 1.05em; text-decoration: underline; text-decoration-color: var(--color-secondary); }
+
+.message ul { list-style-type: disc; padding-left: 20px; margin-bottom: 10px; }
+.message ol { list-style-type: decimal; padding-left: 20px; margin-bottom: 10px; }
+.message li { margin-bottom: 4px; }
+
+.message strong {
+  color: var(--color-secondary);
+  font-weight: bold;
+}
+
+.message p { margin-bottom: 8px; }
+.message p:last-child { margin-bottom: 0; }
+
+.mode-button {
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+}
+
+.mode-button:hover { transform: scale(1.05); }
+
+.mode-button.active {
+  border-color: var(--shadow-color);
+  box-shadow: 0 0 15px var(--shadow-color);
+  text-shadow: 0 0 5px var(--shadow-color);
+  transform: translateY(-2px);
+}
+
+#mode-semantic { background-color: #00a880; }
+#mode-recommend { background-color: #7b00a8; }
+#mode-semantic.active { --shadow-color: var(--color-primary); }
+#mode-recommend.active { --shadow-color: var(--color-secondary); }
+
+.chat-input {
+  background-color: #1a2a40;
+  border: 1px solid #30363d;
+  box-shadow: 0 0 5px rgba(0, 255, 200, 0.2);
+}
+
+.chat-input:focus {
+  box-shadow: 0 0 0 1px var(--color-primary) inset, 0 0 10px var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+#send-button {
+  background-color: var(--color-primary);
+  color: var(--color-dark-bg);
+  font-weight: bold;
+  box-shadow: 0 0 15px var(--color-primary);
+}
+
+#send-button:hover:not(:disabled) {
+  background-color: #00d9a8;
+  box-shadow: 0 0 25px var(--color-primary);
+  transform: scale(1.05);
+}
+
+.typing-effect {
+  border-right: 2px solid var(--color-primary);
+  display: inline-block;
+  animation: blink-caret 0.75s step-end infinite;
+}
+
+.no-typing { border-right: none !important; }
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: var(--color-primary); }
+}
